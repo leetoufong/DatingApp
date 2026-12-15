@@ -114,6 +114,7 @@ Sqlite Provider
 ```
 
 - If you're not sure what something does, hover your mouse over a Class Name or Prop and you will get proper documentation and hints
+- Run `dotnet ef database update` if database is missing necessary tables like "Users"
 
 ## Section 3: Building a walking skeleton Part 2 - Angular
 
@@ -280,4 +281,20 @@ namespace API.Controllers
 + Debugging allows you to get as much info as is going on rather than randomly debugging until the issue is fixed
 + When Debugging, you can step through the entire functionality, and check the "Varibles" screen on the left for the values that are returning
 + There is a `async` version of `.Add()`, however that is only used on you need to pre-generate data from a SQL server (a very specific case)
-+ 
++ To drop a database run `dotnet ef database drop`
++ JWT = **J**SON **W**eb **T**okens and is used how we handle authentication, essentially a long string full of data
++ JWT is industry standard, contains credentials, claims and other info
++ Standard structure is: XXXXXXXXX.YYYYYYYYYYYYY.ZZZZZZZZZZ, where as:
+  - X is the header => Algorithm (encrypt) and token type (JWT)
+  - Y is the payload => Data
+  - and Z is the verify signature => encrypted by the server that never leaves the server, stores a private key that never leaves the server
++ How JWT works:
+  1. Client sends username+password to server
+  2. Server validates username+password and sends back JWT
+  3. Typically we use "Browser Storage" to then send the JWT for further requests
+  4. Server verifies private token and sends back response
++ Benefits of JWT:
+  - No session management: (JWT's are self-contained)
+  - Portable: SIngle tokens for multiple back-ends
+  - No cookies required: mobile friendly (phones dont deal with cookies)
+  - Performance: Once token is issued, no need for DB request to verify user auth
